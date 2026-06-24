@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -1092,9 +1093,9 @@ public class RTreeTest {
 
     private static Point nextPoint() {
 
-        double randomX = Math.round(Math.random() * 100);
+        double randomX = Math.round(ThreadLocalRandom.current().nextDouble() * 100);
 
-        double randomY = Math.round(Math.random() * 100);
+        double randomY = Math.round(ThreadLocalRandom.current().nextDouble() * 100);
 
         return Geometries.point(randomX, randomY);
 
@@ -1122,9 +1123,9 @@ public class RTreeTest {
 
     static Rectangle random(Precision precision) {
         if (precision == Precision.SINGLE)
-            return r((float) Math.random() * 1000, (float) Math.random() * 1000);
+            return r((float) ThreadLocalRandom.current().nextDouble() * 1000, (float) ThreadLocalRandom.current().nextDouble() * 1000);
         else
-            return r(Math.random() * 1000, Math.random() * 1000);
+            return r(ThreadLocalRandom.current().nextDouble() * 1000, ThreadLocalRandom.current().nextDouble() * 1000);
     }
 
     @Test

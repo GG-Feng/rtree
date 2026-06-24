@@ -6,6 +6,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.Scope;
@@ -427,10 +428,10 @@ public class BenchmarksRTree {
     private RTree<Object, Point> insertPoint(RTree<Object, Point> tree) {
         if (precision == Precision.DOUBLE) {
             return tree.add(new Object(),
-                    Geometries.point(Math.random() * 1000, Math.random() * 1000));
+                    Geometries.point(ThreadLocalRandom.current().nextDouble() * 1000, ThreadLocalRandom.current().nextDouble() * 1000));
         } else {
             return tree.add(new Object(),
-                    Geometries.point((float) Math.random() * 1000, (float) Math.random() * 1000));
+                    Geometries.point((float) ThreadLocalRandom.current().nextDouble() * 1000, (float) ThreadLocalRandom.current().nextDouble() * 1000));
         }
     }
 

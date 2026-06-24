@@ -357,14 +357,14 @@ public final class RTree<T, S extends Geometry> {
         }
 
         private void setDefaultCapacity() {
-            if (!maxChildren.isPresent()) {
+            if (maxChildren.isEmpty()) {
                 if (star) {
                     maxChildren = Optional.of(MAX_CHILDREN_DEFAULT_STAR);
                 } else {
                     maxChildren = Optional.of(MAX_CHILDREN_DEFAULT_GUTTMAN);
                 }
             }
-            if (!minChildren.isPresent()) {
+            if (minChildren.isEmpty()) {
                 minChildren = Optional.of((int) Math.round(maxChildren.get() * DEFAULT_FILLING_FACTOR));
             }
         }
@@ -929,7 +929,7 @@ public final class RTree<T, S extends Geometry> {
      * @return a string representation of the RTree
      */
     public String asString() {
-        if (!root.isPresent())
+        if (root.isEmpty())
             return "";
         else
             return asString(root.get(), "");

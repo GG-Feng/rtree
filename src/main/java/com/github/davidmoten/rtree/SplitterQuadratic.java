@@ -76,7 +76,7 @@ public final class SplitterQuadratic implements Splitter {
         Optional<Double> minArea = Optional.empty();
         for (final T entry : list) {
             double area = groupMbr.add(entry.geometry().mbr()).area();
-            if (!minArea.isPresent() || area < minArea.get()) {
+            if (minArea.isEmpty() || area < minArea.get()) {
                 minArea = of(area);
                 minEntry = of(entry);
             }
@@ -96,7 +96,7 @@ public final class SplitterQuadratic implements Splitter {
                     T entry1 = items.get(i);
                     T entry2 = items.get(j);
                     final double area = entry1.geometry().mbr().add(entry2.geometry().mbr()).area();
-                    if (!maxArea.isPresent() || area > maxArea.get()) {
+                    if (maxArea.isEmpty() || area > maxArea.get()) {
                         e1 = of(entry1);
                         e2 = of(entry2);
                         maxArea = of(area);

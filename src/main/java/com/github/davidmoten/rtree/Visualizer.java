@@ -29,7 +29,7 @@ public final class Visualizer {
 
     private static <R, S extends Geometry> int calculateMaxDepth(
             Optional<? extends Node<R, S>> root) {
-        if (!root.isPresent()) {
+        if (root.isEmpty()) {
             return 0;
         } else {
             return calculateDepth(root.get(), 0);

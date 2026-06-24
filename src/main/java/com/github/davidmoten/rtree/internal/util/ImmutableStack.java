@@ -36,7 +36,7 @@ public final class ImmutableStack<T> implements Iterable<T> {
     }
 
     public boolean isEmpty() {
-        return !head.isPresent();
+        return head.isEmpty();
     }
 
     public T peek() {
